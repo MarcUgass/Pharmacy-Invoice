@@ -1,0 +1,37 @@
+.report-container {
+  font-family: sans-serif;
+  color: #333;
+}
+.report-container h3 {
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+  margin-top: 30px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.card {
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  background-color: #fff;
+}
+.card h4 {
+  margin-top: 0;
+  color: #0056b3;
+}
+.card ul {
+  list-style: none;
+  padding: 0;
+  font-size: 0.9em;
+}
+.card li {
+  padding: 4px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+/* Colores para cada tipo de tarjeta */
+.card.both { border-left: 5px solid #28a745; /* Verde */ }
+.card.pdf { border-left: 5px solid #dc3545; /* Rojo */ }
+.card.excel { border-left: 5px solid #ffc107; /* Amarillo */ }

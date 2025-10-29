@@ -1,0 +1,40 @@
+---
+name: Build and Push Python Image to  Google Cloud Platform
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build-push-gcr:
+    name: Build and Push to GCP
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: tracecheck
+      PROJECT_ID: rare-mechanic-465220-b3 #Project name
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.SERVICE_ACCOUNT_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ env.PROJECT_ID }}
+
+      - name: Build Docker Image
+        run: docker build -t $IMAGE_NAME:latest ./PDF_microservice
+
+      - name: Configure Docker Client
+        run: gcloud auth configure-docker europe-southwest1-docker.pkg.dev --quiet
+      
+      - name: Push Docker Image to Artifact Registry
+        env:
+          GIT_TAG: v0.1.0
+        run: |
+          docker tag $IMAGE_NAME:latest europe-southwest1-docker.pkg.dev/$PROJECT_ID/microservice1/$IMAGE_NAME:latest
+          docker tag $IMAGE_NAME:latest europe-southwest1-docker.pkg.dev/$PROJECT_ID/microservice1/$IMAGE_NAME:$GIT_TAG
+          docker push europe-southwest1-docker.pkg.dev/$PROJECT_ID/microservice1/$IMAGE_NAME:latest
+          docker push europe-southwest1-docker.pkg.dev/$PROJECT_ID/microservice1/$IMAGE_NAME:$GIT_TAG
