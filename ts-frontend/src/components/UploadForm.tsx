@@ -20,7 +20,7 @@ export const UploadForm: React.FC<UploadFormProps> = ({ onResults, onError, onLo
     }
 
     onLoading(true);
-    onError('');
+    onError(''); // Limpiar errores previos
 
     const formData = new FormData();
     formData.append('id', id);
@@ -28,7 +28,7 @@ export const UploadForm: React.FC<UploadFormProps> = ({ onResults, onError, onLo
     formData.append('pdf', pdfFile);
 
     try {
-      const resultsResponse = await fetch(`http://127.0.0.1:8000/upload/`, {
+      const resultsResponse = await fetch(`https://tracecheck-1097726580825.europe-southwest1.run.app/upload/`, {
         method: 'POST',
         body: formData,
       });

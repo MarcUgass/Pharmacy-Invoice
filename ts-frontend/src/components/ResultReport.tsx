@@ -1,6 +1,6 @@
 import React from 'react';
 import type { TraceabilityRecord } from '../types';
-import './ResultReports.css'; 
+import './ResultReports.css'; // Agregaremos estilos en este archivo
 
 interface ResultsReportProps {
   records: TraceabilityRecord[];
@@ -8,7 +8,7 @@ interface ResultsReportProps {
 
 const RecordCard: React.FC<{ record: TraceabilityRecord }> = ({ record }) => {
   const validEntries = Object.entries(record).filter(([_key, value]) => value !== null);
-
+  
   return (
     <div className={`card ${record._merge}`}>
       <h4>Albarán: {record.ID_Albaran}</h4>
